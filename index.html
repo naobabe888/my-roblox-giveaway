@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roblox Giveaway! ✨</title>
+    <style>
+        :root {
+            --primary-pink: #ffafcc;
+            --secondary-blue: #a2d2ff;
+            --soft-white: #fefafb;
+            --text-color: #5b5b5b;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--primary-pink);
+            background-image: radial-gradient(#ffffff 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: var(--soft-white);
+            padding: 2rem;
+            border-radius: 30px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            border: 5px solid white;
+        }
+
+        h1 { color: #ff85a1; margin-bottom: 10px; }
+        
+        .status-badge {
+            background-color: var(--secondary-blue);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        /* Countdown Style */
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 15px 0;
+        }
+        .time-box {
+            background: #fff;
+            padding: 10px;
+            border-radius: 12px;
+            min-width: 60px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+        .time-num { display: block; font-size: 1.5rem; font-weight: bold; color: #ff85a1; }
+        .time-label { font-size: 0.7rem; color: #a2d2ff; text-transform: uppercase; }
+
+        .info-box {
+            background: #f0f7ff;
+            padding: 15px;
+            border-radius: 15px;
+            margin: 15px 0;
+            line-height: 1.6;
+        }
+
+        .btn {
+            background-color: #ff85a1;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .btn:hover { transform: scale(1.05); background-color: #ff7096; }
+        .dates { font-weight: bold; color: #74c0fc; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Roblox Giveaway! 🧸</h1>
+    <div id="badge" class="status-badge">Checking Status...</div>
+    
+    <div class="countdown-container">
+        <div class="time-box"><span id="days" class="time-num">0</span><span class="time-label">Days</span></div>
+        <div class="time-box"><span id="hours" class="time-num">0</span><span class="time-label">Hrs</span></div>
+        <div class="time-box"><span id="mins" class="time-num">0</span><span class="time-label">Mins</span></div>
+    </div>
+
+    <div class="info-box">
+        <p>📅 <strong>Ends:</strong> <span class="dates">28th March 2026</span></p>
+        <p>🏆 <strong>Winners:</strong> <span class="dates">30th March 2026</span></p>
+    </div>
+
+    <h3>How to Enter:</h3>
+    <ul style="text-align: left; display: inline-block;">
+        <li>Follow the accounts 🎀</li>
+        <li>Like the post 👍</li>
+        <li>Fill the form ! 🎮</li>
+    </ul>
+
+    <br>
+    <a href="#" class="btn">Enter Now ✨</a>
+</div>
+
+<script>
+    function updateCountdown() {
+        const startDate = new Date("March 23, 2026 00:00:00").getTime();
+        const endDate = new Date("March 28, 2026 23:59:59").getTime();
+        const now = new Date().getTime();
+        const badge = document.getElementById("badge");
+
+        let targetDate;
+        
+        if (now < startDate) {
+            badge.innerText = "Entries Open Soon!";
+            targetDate = startDate;
+        } else if (now < endDate) {
+            badge.innerText = "Giveaway is LIVE! 🎀";
+            targetDate = endDate;
+        } else {
+            badge.innerText = "Giveaway Ended!";
+            badge.style.backgroundColor = "#ccc";
+            document.querySelector(".countdown-container").innerHTML = "<h3>Time is up!</h3>";
+            return;
+        }
+
+        const distance = targetDate - now;
+
+        const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+        document.getElementById("days").innerText = d;
+        document.getElementById("hours").innerText = h;
+        document.getElementById("mins").innerText = m;
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+</script>
+
+</body>
+</html>
